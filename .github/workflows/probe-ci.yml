@@ -1,0 +1,18 @@
+name: probe-ci-check
+on:
+  push:
+    branches: [probe-ci]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name probe
+          git config user.email probe@localhost
+          date -u > probe-ok.txt
+          git add probe-ok.txt
+          git commit -m "probe ok [skip ci]"
+          git push
